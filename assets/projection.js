@@ -5,9 +5,9 @@
  const {materials,frames}=window.ProjectionData, folder='assets/cinema/';
  const link=(u,t)=>`<a href="${h(u)}" target="_blank" rel="noopener noreferrer">${h(t)} ${icon('diag',14)}</a>`;
  const sources=[
-   ['B 站 · 有声版','https://www.bilibili.com/video/BV1DDCXzcER2/?p=1','https://player.bilibili.com/player.html?bvid=BV1DDCXzcER2&p=1&autoplay=0&danmaku=0&high_quality=1'],
+   ['B 站 · 有声版','https://www.bilibili.com/video/BV1DDCXzcER2/?p=1','https://player.bilibili.com/player.html?aid=117783354477680&bvid=BV1DDCXzcER2&cid=44441143934&p=1&autoplay=0&danmaku=0&high_quality=1'],
    ['YouTube','https://www.youtube.com/watch?v=dw9ESs1VWoU','https://www.youtube-nocookie.com/embed/dw9ESs1VWoU?rel=0&playsinline=1'],
-   ['B 站 · 纯配乐','https://www.bilibili.com/video/BV1DDCXzcER2/?p=2','https://player.bilibili.com/player.html?bvid=BV1DDCXzcER2&p=2&autoplay=0&danmaku=0&high_quality=1']
+   ['B 站 · 纯配乐','https://www.bilibili.com/video/BV1DDCXzcER2/?p=2','https://player.bilibili.com/player.html?aid=117783354477680&bvid=BV1DDCXzcER2&cid=44441208302&p=2&autoplay=0&danmaku=0&high_quality=1']
  ];
  const routes=[['nights/bed','卧室'],['nights/rain','玄关'],['texture','纹理'],['film','原片'],['nights/cube','引章']];
  function shell(tag,title,body){
