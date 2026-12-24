@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050806">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta name="author" content="陈文戈">
+<meta name="description" content="陈文戈《舞韵历》。从首月到觉月，八月二十四阶，逐式查阅 864 式。合月和觉月按同日并读。足月、身月可带回《意识生成器：基于字素的意识生成理论》第 14 章排练厅试算。">
+<title>舞韵历 · 陈文戈</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="calendar.css">
+<script defer src="months.js"></script>
+<script defer src="calendar.js"></script>
+<link rel="stylesheet" href="../assets/glyphs.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true">
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+ <symbol id="i-go" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="i-up" viewBox="0 0 24 24"><path d="M5 19 18 6M6 6h12v12"/></symbol>
+ <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+ <symbol id="i-mark" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 14.5 15 9m-6 1-4.6 4.3a4 4 0 0 0 5.7 5.6l3.5-3.5m.8-2.1 5.3-5a4 4 0 0 0-5.6-5.7L11 6.5"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+ <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 3 2 4v15c4-1 7 0 10 2 3-2 6-3 10-2V4c-4-1-7 0-10 2v15"/></symbol>
+ <symbol id="i-split" viewBox="0 0 24 24"><path d="M3 5h7v14H3zm11 0h7v14h-7z"/></symbol>
+</svg>
+<a class="skip" href="#reading">跳到动作说明</a>
+<header class="head">
+ <div class="wrap bar">
+  <a class="brand" href="../index.html"><img src="../assets/icon.svg" width="29" height="29" alt="">字素生成</a>
+  <nav aria-label="阅读与检索">
+   <a href="../index.html#read/ch14s14" class="rchapter"><span>第 14 章</span> <svg class="ico"><use href="#i-up"/></svg></a>
+   <a id="rehearsal" href="../index.html#study/stage?view=month">排练厅</a>
+   <button data-open="saved" class="headicon" title="收藏的式子" aria-label="查看收藏"><svg class="ico"><use href="#i-mark"/></svg><span id="savedcount" hidden></span></button>
+   <button data-open="find" class="headicon" title="查式（/）" aria-label="检索全部 864 式"><svg class="ico"><use href="#i-find"/></svg><span>查式</span><kbd>/</kbd></button>
+  </nav>
+ </div>
+</header>
+<main class="wrap">
+ <div class="mast">
+  <div class="booktitle"><h1>舞韵历</h1><span class="byline"><i></i>陈文戈</span></div>
+  <div class="scope"><span>八月</span><i>·</i><span>二十四阶</span><i>·</i><span>八百六十四式</span></div>
+ </div>
+ <nav id="months" class="months" aria-label="八月分册"></nav>
+ <section id="reading" aria-label="逐式查阅" tabindex="-1">
+  <div class="readout">
+   <div class="art">
+    <div id="wheel" tabindex="0" role="slider" aria-label="式序，拖动外圈或用方向键换式" aria-valuemin="1" aria-valuemax="108">
+     <svg id="face" viewBox="0 0 480 480" aria-hidden="true"></svg>
+     <div class="diallabel" aria-hidden="true"><span id="dialmonth"></span><span id="dialtheme"></span></div>
+    </div>
+    <span class="dialtip"><svg class="ico"><use href="#i-back"/></svg> 拖动刻度换式 <svg class="ico"><use href="#i-go"/></svg></span>
+   </div>
+   <div class="notice">
+    <div class="metarow">
+     <div id="tier"></div>
+     <div class="icons">
+      <button id="remember" aria-pressed="false" title="收藏这一式" aria-label="收藏这一式"><svg class="ico"><use href="#i-mark"/></svg></button>
+      <button id="copy" aria-label="复制本式链接" title="复制本式链接"><svg class="ico"><use href="#i-copy"/></svg></button>
+     </div>
+    </div>
+    <div id="copybox" hidden><label>本式链接<input id="copyinput" readonly></label><button type="button" id="copyclose">关闭</button></div>
+    <div id="primary"></div>
+    <div id="tools" class="tools"></div>
+    <nav id="stepper" class="stepper" aria-label="顺次查阅"></nav>
+    <div class="sr" id="spoken" aria-live="polite" aria-atomic="true"></div>
+   </div>
+  </div>
+  <div id="together" hidden></div>
+ </section>
+ <section id="catalog" aria-labelledby="listtitle">
+  <div class="index-head">
+   <h2 id="listtitle">逐式目录</h2>
+   <div id="levels" role="group" aria-label="切换目录阶次"></div>
+  </div>
+  <nav id="examples" aria-label="第 14 章的对读位置"></nav>
+  <div id="rows"></div>
+ </section>
+ <aside class="legend">
+  <h2>历例</h2>
+  <div>
+   <p>每月一百零八式，初、中、高三阶各三十六式。这里的“月”按动作编排。先选月，再循式序读。式序相邻，动作所占的时间却未必相等。</p>
+   <p>日期照录各式所署的年月日。首月第 108 式署 2009 年 4 月 18 日，手月从 4 月 20 日起。合月与觉月同起于 2010 年 10 月 12 日，同讫于 2011 年 1 月 27 日，可按同日并读。</p>
+   <p>选“对读”可留住一式，再翻至另一式。按 <kbd>←</kbd> <kbd>→</kbd> 前后换式，按 <kbd>/</kbd> 查式名、式序或日期。收藏只保存在本机浏览器中。</p>
+  </div>
+ </aside>
+ <footer><a href="../index.html#read/ch14s14"><svg class="ico"><use href="#i-book"/></svg> 14.14　舞韵历的式序与动作质地</a><a href="../index.html">《意识生成器：基于字素的意识生成理论》</a></footer>
+</main>
+<dialog id="finder" aria-labelledby="findtitle">
+ <div class="dialoghead"><h2 id="findtitle">查式</h2><button id="close" aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></button></div>
+ <form id="search" role="search">
+   <label class="searchline"><svg class="ico"><use href="#i-find"/></svg><input type="search" id="query" autocomplete="off" placeholder="式名、动作、月份、式序或日期" aria-label="检索舞韵历"></label>
+   <div id="samples" class="examples"></div>
+ </form>
+ <div class="findhead"><span id="resultmsg" role="status"></span><select id="scope" aria-label="限定月份"><option value="">全部月份</option></select></div>
+ <div id="hits"></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<noscript>请启用浏览器的 JavaScript 以打开八册逐式目录。此页可离线使用。</noscript>
+</body>
+</html>

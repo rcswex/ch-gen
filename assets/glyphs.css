@@ -1,0 +1,53 @@
+/* Match the running head and inline glyphs of the printed edition.
+   Real Medium and SemiBold outlines, even under strong, b, SVG and focus. */
+@font-face{font-family:BookGlyph;src:url(../fonts/medium.woff2) format('woff2');font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:BookGlyph;src:url(../fonts/bookbold.woff2) format('woff2');font-style:normal;font-weight:600;font-display:swap}
+:root{--glyph-face:BookGlyph,Song,"Source Han Serif CN","Noto Serif CJK SC",SimSun,serif}
+:where(.glyph,.glyph b,.display-glyph,.m-grid button,.mini-tape span,.cell-face>strong,.cut-cell,
+ .choices-inline button,.held-u,.neighbor button,.unit-set button,.thought-cell,.memory-cell span,
+ #spool .row:first-child input,.queue-item b,.l2-mini,.trace-name b,#event-log b,.lit-letter,.lit-reader>b,
+ .rg-q>b,.rg-res span,.lit-fields input,.rg-picks button,.lit-keys button,.pg-ribbon>div span,
+ .fl-sign,.fl-pair b,.fl-output b,.six-steps b,.arc-buttons button,.row-members a,#nearby strong,
+ .pairLights i,.pbrand b,.brand b,.home b,.head b,.tile,.cell,.group button,
+ #kbd button,#trail span,#phosphor,.letter i,.screen text.face,.big-sample i,
+ svg text[font-weight][font-family*="Song"],svg text[font-family*="SimSun"],.y-word){
+ font-family:var(--glyph-face)!important;font-weight:500!important;font-synthesis:none;
+ -webkit-text-stroke:0; font-style:normal;
+}
+:where(.display-glyph,.six-steps b,.brand b,.home b,.pbrand b,.pairLights i,
+ .glyph-def h3>.glyph,.cell-face[aria-pressed=true] strong,
+ .m-grid .reading-now,.screen .now text.face,.unit-set button.is-core,
+ .letter i.pairon,.group button[aria-pressed=true],.arc-buttons button[aria-pressed=true],.tile.active,
+ h1 .glyph,h2 .glyph,h3 .glyph,.lit-letter,#phosphor){font-weight:600!important}
+.m-grid .reading{ text-shadow:0 0 10px #58ff783e }
+.m-grid .stamped{ text-shadow:0 0 10px #ff302f30 }
+.m-grid .reading-now{ text-shadow:0 0 10px #2aff6560 }
+header :is(.home,.brand,nav a){white-space:nowrap}
+header :is(.brand,.home) b{flex:none}
+@media(max-width:760px){
+ header .wrap:has(nav[aria-label="汇编室"]){padding:0;gap:9px}
+ header .wrap:has(nav[aria-label="汇编室"]) .home span{display:none}
+ header nav[aria-label="汇编室"]{gap:clamp(8px,2vw,14px);font-size:13px}
+ header nav[aria-label="汇编室"] a{gap:3px}
+}
+@media(max-width:442px){
+ header .wrap:has(nav[aria-label="汇编室"]){min-height:70px;padding:5px 0;gap:12px}
+ header nav[aria-label="汇编室"]{display:grid;flex:1;grid-template-columns:1fr .85fr 1.07fr;gap:0 5px}
+ header nav[aria-label="汇编室"] a{height:36px;justify-content:center;font-size:14px}
+ header .mast nav{flex-wrap:wrap;justify-content:flex-end}
+}
+@media(max-width:359px){header nav[aria-label="汇编室"] a{font-size:13px}}
+
+/* Supplementary scalars in the literal viewer and raw transfer tests. */
+@font-face{font-family:Song;src:url(../fonts/extension.woff2) format('woff2');font-weight:400;unicode-range:U+20000,U+20BB7;font-display:swap}
+@font-face{font-family:Song;src:url(../fonts/extension.woff2) format('woff2');font-weight:550 900;unicode-range:U+20000,U+20BB7;font-display:swap}
+@font-face{font-family:Song;src:url(../fonts/extension.woff2) format('woff2');font-weight:590 900;unicode-range:U+20000,U+20BB7;font-display:swap}
+@font-face{font-family:BookGlyph;src:url(../fonts/extension.woff2) format('woff2');font-weight:500;unicode-range:U+20000,U+20BB7;font-display:swap}
+@font-face{font-family:BookGlyph;src:url(../fonts/extension.woff2) format('woff2');font-weight:600;unicode-range:U+20000,U+20BB7;font-display:swap}
+@font-face{font-family:Hei;src:url(../fonts/extension.woff2) format('woff2');font-weight:400;unicode-range:U+20000,U+20BB7;font-display:swap}
+@font-face{font-family:Hei;src:url(../fonts/extension.woff2) format('woff2');font-weight:600 900;unicode-range:U+20000,U+20BB7;font-display:swap}
+@font-face{font-family:Code;src:url(../fonts/extension.woff2) format('woff2');font-weight:400;unicode-range:U+20000,U+20BB7;font-display:swap}
+@font-face{font-family:Roman;src:url(../fonts/extension.woff2) format('woff2');font-weight:400;unicode-range:U+20000,U+20BB7;font-display:swap}
+@font-face{font-family:CM;src:url(../fonts/extension.woff2) format('woff2');font-weight:400;unicode-range:U+20000,U+20BB7;font-display:swap}
+@font-face{font-family:CMU;src:url(../fonts/extension.woff2) format('woff2');font-weight:400;unicode-range:U+20000,U+20BB7;font-display:swap}
+@font-face{font-family:CMU;src:url(../fonts/extension.woff2) format('woff2');font-weight:700;unicode-range:U+20000,U+20BB7;font-display:swap}

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="124mm" height="69.6mm" viewBox="0 0 1240 696">
+<title>一只感烟器与两条输出路径</title>
+<text x="8" y="39" font-size="34" font-family="思源黑体 CN" text-anchor="start" fill="#111111">甲　设备的信号通路</text>
+<text x="1221" y="39" font-size="28" font-family="思源宋体 CN" text-anchor="end" fill="#696969">取本机独立工作的情形</text>
+<path d="M9 62 L1231 62" fill="none" stroke="#111111" stroke-width="2.4"/>
+<circle cx="1061" cy="211" r="126" fill="#ffffff" stroke="#111111" stroke-width="3"/>
+<path d="M1158 211 L1172 211" fill="none" stroke="#696969" stroke-width="4"/>
+<path d="M1061 308 L1061 322" fill="none" stroke="#696969" stroke-width="4"/>
+<path d="M1045.83 306.806 L1043.64 320.633" fill="none" stroke="#696969" stroke-width="4"/>
+<path d="M1031.03 303.252 L1026.7 316.567" fill="none" stroke="#696969" stroke-width="4"/>
+<path d="M1016.96 297.428 L1010.61 309.902" fill="none" stroke="#696969" stroke-width="4"/>
+<path d="M1003.98 289.475 L995.756 300.801" fill="none" stroke="#696969" stroke-width="4"/>
+<path d="M992.411 279.589 L982.511 289.489" fill="none" stroke="#696969" stroke-width="4"/>
+<path d="M982.525 268.015 L971.199 276.244" fill="none" stroke="#696969" stroke-width="4"/>
+<path d="M974.572 255.037 L962.098 261.393" fill="none" stroke="#696969" stroke-width="4"/>
+<path d="M968.748 240.975 L955.433 245.301" fill="none" stroke="#696969" stroke-width="4"/>
+<path d="M965.194 226.174 L951.367 228.364" fill="none" stroke="#696969" stroke-width="4"/>
+<path d="M964 211 L950 211" fill="none" stroke="#696969" stroke-width="4"/>
+<path d="M965.194 195.826 L951.367 193.636" fill="none" stroke="#696969" stroke-width="4"/>
+<path d="M968.748 181.025 L955.433 176.699" fill="none" stroke="#696969" stroke-width="4"/>
+<path d="M974.572 166.963 L962.098 160.607" fill="none" stroke="#696969" stroke-width="4"/>
+<path d="M982.525 153.985 L971.199 145.756" fill="none" stroke="#696969" stroke-width="4"/>
+<path d="M992.411 142.411 L982.511 132.511" fill="none" stroke="#696969" stroke-width="4"/>
+<path d="M1003.98 132.525 L995.756 121.199" fill="none" stroke="#696969" stroke-width="4"/>
+<path d="M1016.96 124.572 L1010.61 112.098" fill="none" stroke="#696969" stroke-width="4"/>
+<path d="M1031.03 118.748 L1026.7 105.433" fill="none" stroke="#696969" stroke-width="4"/>
+<path d="M1045.83 115.194 L1043.64 101.367" fill="none" stroke="#696969" stroke-width="4"/>
+<path d="M1061 114 L1061 100" fill="none" stroke="#696969" stroke-width="4"/>
+<path d="M1076.17 115.194 L1078.36 101.367" fill="none" stroke="#696969" stroke-width="4"/>
+<path d="M1090.97 118.748 L1095.3 105.433" fill="none" stroke="#696969" stroke-width="4"/>
+<path d="M1105.04 124.572 L1111.39 112.098" fill="none" stroke="#696969" stroke-width="4"/>
+<path d="M1118.02 132.525 L1126.24 121.199" fill="none" stroke="#696969" stroke-width="4"/>
+<path d="M1129.59 142.411 L1139.49 132.511" fill="none" stroke="#696969" stroke-width="4"/>
+<path d="M1139.47 153.985 L1150.8 145.756" fill="none" stroke="#696969" stroke-width="4"/>
+<path d="M1147.43 166.963 L1159.9 160.607" fill="none" stroke="#696969" stroke-width="4"/>
+<path d="M1153.25 181.025 L1166.57 176.699" fill="none" stroke="#696969" stroke-width="4"/>
+<path d="M1156.81 195.826 L1170.63 193.636" fill="none" stroke="#696969" stroke-width="4"/>
+<circle cx="1061" cy="211" r="80" fill="#f1f1f1" stroke="#696969" stroke-width="1.6"/>
+<circle cx="1035" cy="199" r="14" fill="#ffffff" stroke="#111111" stroke-width="3"/>
+<circle cx="1091" cy="226" r="14" fill="#111111" stroke="#111111" stroke-width="1.75"/>
+<text x="1035" y="247" font-size="28" font-family="思源黑体 CN" text-anchor="middle" fill="#111111">绿</text>
+<text x="1091" y="192" font-size="28" font-family="思源黑体 CN" text-anchor="middle" fill="#111111">红</text>
+<rect x="14" y="91" width="166" height="80" fill="#ffffff" stroke="#111111" stroke-width="2.2"/>
+<text x="97" y="143" font-size="34" font-family="思源黑体 CN" text-anchor="middle" fill="#111111">电源</text>
+<rect x="14" y="219" width="166" height="80" fill="#ffffff" stroke="#111111" stroke-width="2.2"/>
+<text x="97" y="271" font-size="34" font-family="思源黑体 CN" text-anchor="middle" fill="#111111">烟雾</text>
+<path d="M187 131 L244 131" fill="none" stroke="#111111" stroke-width="2.7"/>
+<path d="M247 131 L232 124.25 L232 137.75 Z" fill="#111111" stroke="#111111" stroke-width="1"/>
+<path d="M187 259 L244 259" fill="none" stroke="#111111" stroke-width="2.7"/>
+<path d="M247 259 L232 252.25 L232 265.75 Z" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="254" y="91" width="270" height="80" fill="#f1f1f1" stroke="#111111" stroke-width="2.2"/>
+<text x="389" y="143" font-size="34" font-family="思源黑体 CN" text-anchor="middle" fill="#111111">交流供电检测</text>
+<rect x="254" y="219" width="270" height="80" fill="#f1f1f1" stroke="#111111" stroke-width="2.2"/>
+<text x="389" y="271" font-size="34" font-family="思源黑体 CN" text-anchor="middle" fill="#111111">感烟与判警</text>
+<path d="M530 131 L635 131" fill="none" stroke="#111111" stroke-width="2.7"/>
+<path d="M638 131 L623 124.25 L623 137.75 Z" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="646" y="91" width="228" height="80" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+<text x="760" y="142" font-size="33" font-family="思源黑体 CN" text-anchor="middle" fill="#111111">绿灯指示</text>
+<path d="M530 259 L635 259" fill="none" stroke="#111111" stroke-width="2.7"/>
+<path d="M638 259 L623 252.25 L623 265.75 Z" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="646" y="219" width="228" height="80" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+<text x="760" y="271" font-size="33" font-family="思源黑体 CN" text-anchor="middle" fill="#111111">红灯时序</text>
+<path d="M880 131 L934 131" fill="none" stroke="#111111" stroke-width="2.7"/>
+<path d="M937 131 L922 124.25 L922 137.75 Z" fill="#111111" stroke="#111111" stroke-width="1"/>
+<path d="M880 259 L921 259" fill="none" stroke="#111111" stroke-width="2.7"/>
+<path d="M924 259 L909 252.25 L909 265.75 Z" fill="#111111" stroke="#111111" stroke-width="1"/>
+<path d="M388 300 L388 343 L637 343" fill="none" stroke="#111111" stroke-width="2.5"/>
+<path d="M637 343 L622 336.25 L622 349.75 Z" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="656" y="354" font-size="31" font-family="思源黑体 CN" text-anchor="start" fill="#111111">报警音</text>
+<text x="1070" y="373" font-size="27" font-family="思源宋体 CN" text-anchor="middle" fill="#696969">面板方位示意</text>
+<path d="M9 398 L1231 398" fill="none" stroke="#111111" stroke-width="2.4"/>
+<text x="8" y="449" font-size="34" font-family="思源黑体 CN" text-anchor="start" fill="#111111">乙　本书的生成器</text>
+<text x="1221" y="449" font-size="28" font-family="思源宋体 CN" text-anchor="end" fill="#696969">两路并行取值</text>
+<rect x="14" y="483" width="166" height="76" fill="#ffffff" stroke="#111111" stroke-width="2.2"/>
+<text x="97" y="533" font-size="34" font-family="思源黑体 CN" text-anchor="middle" fill="#111111">供电格</text>
+<path d="M186 521 L277 521" fill="none" stroke="#111111" stroke-width="2.7"/>
+<path d="M280 521 L265 514.25 L265 527.75 Z" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="288" y="483" width="211" height="76" fill="#f1f1f1" stroke="#111111" stroke-width="2.2"/>
+<text x="393.5" y="533" font-size="34" font-family="思源黑体 CN" text-anchor="middle" fill="#111111">每步读出</text>
+<path d="M507 521 L567 521" fill="none" stroke="#111111" stroke-width="2.7"/>
+<path d="M570 521 L555 514.25 L555 527.75 Z" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="581.5" y="483.5" width="75" height="75" fill="#ffffff" stroke="#111111" stroke-width="2.4"/>
+<text x="619" y="539.675" font-size="51.75" font-family="思源宋体 CN Heavy" text-anchor="middle" fill="#111111">态</text>
+<path d="M668 521 L719 521" fill="none" stroke="#111111" stroke-width="2.7"/>
+<path d="M722 521 L707 514.25 L707 527.75 Z" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="800" y="532" font-size="31" font-family="思源黑体 CN" text-anchor="middle" fill="#111111">绿路</text>
+<rect x="884" y="483" width="335" height="76" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+<text x="1051" y="532" font-size="31" font-family="思源黑体 CN" text-anchor="middle" fill="#111111">返回字覆盖原位</text>
+<rect x="14" y="593" width="166" height="76" fill="#ffffff" stroke="#111111" stroke-width="2.2"/>
+<text x="97" y="643" font-size="34" font-family="思源黑体 CN" text-anchor="middle" fill="#111111">浓度表</text>
+<path d="M186 631 L277 631" fill="none" stroke="#111111" stroke-width="2.7"/>
+<path d="M280 631 L265 624.25 L265 637.75 Z" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="288" y="593" width="211" height="76" fill="#f1f1f1" stroke="#111111" stroke-width="2.2"/>
+<text x="393.5" y="643" font-size="34" font-family="思源黑体 CN" text-anchor="middle" fill="#111111">触发复查</text>
+<path d="M507 631 L567 631" fill="none" stroke="#111111" stroke-width="2.7"/>
+<path d="M570 631 L555 624.25 L555 637.75 Z" fill="#111111" stroke="#111111" stroke-width="1"/>
+<rect x="581.5" y="593.5" width="75" height="75" fill="#111111" stroke="#111111" stroke-width="2.4"/>
+<text x="619" y="649.675" font-size="51.75" font-family="思源宋体 CN Heavy" text-anchor="middle" fill="#ffffff">警</text>
+<path d="M668 631 L719 631" fill="none" stroke="#111111" stroke-width="2.7"/>
+<path d="M722 631 L707 624.25 L707 637.75 Z" fill="#111111" stroke="#111111" stroke-width="1"/>
+<text x="800" y="642" font-size="31" font-family="思源黑体 CN" text-anchor="middle" fill="#111111">红路</text>
+<rect x="884" y="593" width="335" height="76" fill="#ffffff" stroke="#111111" stroke-width="2"/>
+<text x="1051" y="642" font-size="31" font-family="思源黑体 CN" text-anchor="middle" fill="#111111">按异常包长占格</text>
+</svg>

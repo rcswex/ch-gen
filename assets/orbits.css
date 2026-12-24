@@ -1,0 +1,98 @@
+
+/* 相场闭球与共同进程 */
+.arc-machine{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(384px,1fr);border-block:1px solid var(--line);align-items:stretch}
+.projection{min-width:0;background:#050907;display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:21px clamp(12px,1.8vw,31px) 12px;border-inline:1px solid var(--line)}
+.chart-title,.orbit-tool{font-size:14px;color:var(--mid);gap:9px}
+.chart-title>span:not(:last-child){display:flex;align-items:center;gap:9px}
+.chart-title span:nth-child(2){margin-right:auto;margin-left:17px}
+.chart-title i{display:block;width:18px;height:2px}
+.yin-swatch{background:var(--green)}
+.yang-swatch{background:var(--red)}
+.closed-ball{min-width:0;touch-action:none;cursor:grab;user-select:none}
+.closed-ball:active{cursor:grabbing}
+.closed-ball svg{display:block;width:100%;height:auto;max-height:min(71vh,700px);margin:0 auto;overflow:visible}
+.orbit-tool{font-size:13px;color:var(--muted)}
+.orbit-tool .actions.tight{gap:1px}
+.arc-scope{padding:clamp(20px,2.35vw,39px) 22px 26px clamp(24px,3.55vw,64px);min-width:0}
+.arc-focal label{font-size:13px;color:var(--mid)}
+.arc-fig{display:flex;align-items:baseline;gap:8px;margin-top:17px;color:var(--muted)}
+.arc-fig output{font:500 clamp(44px,4.4vw,74px)/1.2 var(--mono);color:var(--ink);letter-spacing:-.045em}
+.arc-fig span{font:16px var(--mono);white-space:nowrap}
+.arc-fig button{margin-left:auto;align-self:center}
+.slide-arc{margin:5px 0 14px;flex-wrap:nowrap;gap:9px}
+#progress-arc{width:0;flex:1}
+.slide-arc button{width:24px}
+.orbit-preset{display:flex;flex-wrap:wrap;gap:6px 7px}
+.orbit-preset button{padding:5px 10px;border:1px solid var(--line);font-size:13px;color:var(--mid)}
+.orbit-preset button:hover,.orbit-preset button[aria-pressed=true]{border-color:#4f9660;color:var(--green);background:var(--wash)}
+#which-glyph{display:flex;gap:19px 28px;flex-wrap:wrap;align-items:center;margin:27px 0 20px}
+.arc-near,.arc-near button{display:inline-flex;align-items:center;gap:7px;font-size:14px}
+.arc-near .glyph{font-size:23px;line-height:1.2;color:inherit;border-color:currentColor}
+.arc-near small{font-size:12px;color:var(--muted)}
+.arc-page .yin{color:var(--green)}
+.arc-page .yang{color:var(--red)}
+.arc-near button:hover .glyph{color:var(--ink)}
+#arc-summary{font-size:16px;color:var(--mid);line-height:2.07;min-height:6.2em}
+.radius-value{margin-block:20px 13px}
+.radius-value span{font-size:14px;color:var(--mid)}
+.radius-value .tab{font-family:var(--mono)}
+.arc-page i{font-family:CMU,serif;font-weight:400;font-size:1.13em}
+#vectors table{border-collapse:collapse;width:100%;font:14px/1.65 var(--mono)}
+#vectors th,#vectors td{padding:6px 3px;text-align:right;border-top:1px solid var(--weak)}
+#vectors thead th{font:13px var(--sans);color:var(--muted)}
+#vectors th:first-child{font-family:var(--sans);text-align:left;white-space:nowrap}
+#vectors+.side-note{margin-top:15px}
+.arc-track{margin-block:48px}
+.arc-track h2,.arc-sampler h2,.framework h2{font-size:clamp(22px,2vw,31px)}
+.arc-track .row{gap:14px}
+.arc-track select{min-height:38px;padding:6px 10px;font-size:14px}
+.scale-drag{margin:17px 0;overflow:auto;width:100%;border:1px solid var(--line);background:#050907;scrollbar-width:thin}
+#pair-map{min-width:890px}
+#pair-map svg{display:block;width:100%;height:auto}
+#pair-map [role=button]:is(:hover,:focus-visible) rect{stroke:white;stroke-width:2}
+.arc-sampler,.framework{display:grid;grid-template-columns:.9fr 1.8fr;gap:clamp(32px,5vw,80px);padding-block:30px;border-top:1px solid var(--line)}
+.arc-sampler h2{margin:12px 0 15px}
+.arc-sampler p,.framework p{font-size:15px;line-height:1.96;color:var(--mid)}
+.framework p+p{margin-top:15px}
+#nearby strong{font-weight:600}
+.arc-buttons,.row-members>div{display:flex;gap:7px;flex-wrap:wrap}
+.arc-buttons{margin-block:14px 21px}
+.arc-buttons button,.row-members a{font:700 19px var(--song);min-width:39px;border:1px solid var(--line);background:var(--panel);padding:5px 9px}
+.arc-buttons button[aria-pressed=true],.arc-buttons button:hover,.row-members a:hover{border-color:var(--ink);color:var(--ink)}
+.row-members{display:flex;gap:18px;padding-block:12px;align-items:baseline;border-top:1px solid var(--weak)}
+.row-members b{font-size:14px;white-space:nowrap}
+.row-members a{font-size:17px;color:var(--mid);min-width:32px}
+@media(max-width:1060px){
+ .arc-scope{padding-inline:22px 0}
+ .arc-machine{grid-template-columns:1fr 1fr}
+ .orbit-tool{justify-content:center}
+ #which-glyph{gap:12px}
+ #vectors table{font-size:13px}
+}
+@media(max-width:815px){
+ .arc-machine,.arc-sampler,.framework{grid-template-columns:minmax(0,1fr)}
+ .arc-scope{padding:22px 0}
+ .orbit-tool{justify-content:space-between}
+ .arc-sampler,.framework{gap:20px}
+ #arc-summary{min-height:auto}
+ .closed-ball svg{max-height:61vh}
+}
+@media(max-width:500px){
+ .chart-title{font-size:12px}
+ .chart-title span:nth-child(2){margin-left:4px}
+ .chart-title i{width:11px}
+ .orbit-tool .ib{width:25px;height:31px}
+ .orbit-tool{font-size:12px;gap:6px}
+ .chart-title .micro{font-size:11px}
+ #vectors table{font-size:12px}
+ .projection{padding:13px 8px 7px}
+ .orbit-preset button{padding-inline:9px}
+ .arc-near .glyph{font-size:19px}
+}
+@media(max-width:370px){
+ .orbit-tool{justify-content:center}
+ #vectors table{font-size:11px}
+ #vectors th,#vectors td{padding-inline:2px}
+ .chart-title>span:not(:last-child){gap:5px}
+ .arc-fig span{font-size:14px}
+}

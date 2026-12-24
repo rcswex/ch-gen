@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#080b0a">
+<meta name="author" content="陈文戈">
+<meta name="description" content="在《字阵》的绿字、红字和白字之间，逐字推演凝实汇编。可改写、反编、运行，也可查阅本字及红色控制字。">
+<title>凝实汇编 · 意识生成器</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assembly.css">
+<script defer src="opcodes.js"></script><script defer src="engine.js"></script><script defer src="record.js"></script><script defer src="studio.js"></script>
+<link rel="stylesheet" href="../assets/glyphs.css">
+</head>
+<body>
+<header><div class="wrap">
+<a class="home" href="../index.html"><b>识</b><span>意识生成器</span></a>
+<nav aria-label="汇编室"><a href="../machine/index.html">意识机</a><a href="#run" data-home="run">运行</a><a href="#alphabet" data-home="alphabet">操作字表</a><a href="../yipin/index.html">意频</a><a href="#map" data-home="map">凝实图</a><a href="../index.html#read/apG" id="book">读附录 G <span>↗</span></a></nav>
+</div></header>
+<main class="wrap">
+<div class="title"><h1>凝实汇编</h1><div class="mini"><span>60</span> 本字 <i></i> <span>37</span> 控制字 <i></i> <span>13</span> 路名 <i></i> <span>4</span> 位机 <i></i> 整字寻址</div>
+<a id="pack" href="凝实汇编.zip" download>下载程序及例程　↓</a></div>
+<section id="run" aria-label="汇编工作区">
+<div id="tunes" class="tunes" role="group" aria-label="例程"></div>
+<div class="workspace">
+<article class="desk">
+<div class="head"><b id="piece"></b><div class="modes" role="group" aria-label="编辑方式"><button data-mode="grid">对读</button><button data-mode="source">改写</button><button data-mode="bytes">机字</button></div></div>
+<div id="grid">
+<div class="tools">
+<button class="accent" id="next" title="执行下一行">单步 <span>↳</span></button>
+<button id="back" title="回退一行">回退</button><button id="play">连放</button><button id="last">到末行</button><button id="reset">起点</button>
+<div class="pos" id="pos"></div></div>
+<div class="progress"><div></div></div>
+<div class="fields"><div>字址</div><div class="hexword">十六进制机字</div><div class="ruler"><span>令</span><span>名</span><span>性</span><span>字</span></div><div>结果</div></div>
+<div id="table" role="group" aria-label="点行执行到这里"></div>
+<div class="foot"><span id="summary"></span><span>点行执行至此 · 框上为码位，Q 标线路转存</span></div>
+</div>
+<div id="editor" hidden>
+<p id="tip"></p>
+<textarea id="src" rows="15" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="改写例程"></textarea>
+<p role="alert" id="error"></p>
+<div class="tools"><button class="accent" id="compile">编译并对读</button><button id="cancel">撤销编辑</button><button id="blank">清空</button></div>
+<details id="kbd"><summary>插入操作字</summary><div></div></details>
+</div>
+<div class="exports"><button id="saveSrc">存为文本</button><button id="saveBin">存为机字</button><button id="original">恢复原例</button><button id="load">载入本地文件</button><input type="file" accept=".txt,.bin" id="file" hidden><span id="info" role="status"></span></div>
+</article>
+<aside>
+<div class="glass" id="glass">
+<div class="filmhead"><span id="dev"></span><span id="pulse"></span></div>
+<div class="stage"><div class="ripple"></div><div id="trail"></div><div id="vals"></div><div id="special"></div><div class="lamp" id="light"><b id="phosphor"></b></div></div>
+<div class="filmfoot" id="cells"></div>
+</div>
+<div class="inspect" id="result" aria-live="polite"></div>
+<section id="rawprobe" hidden><label>另验线路　基输入　<select id="wires"></select></label><div id="decoded"></div>只对已写入的 Q 字节试算。线号由左至右从 0 起，普通字依原样保留。</section><details class="history"><summary>读写记录与所指 <span id="cnt"></span></summary><div id="log"></div></details>
+</aside></div>
+<section id="guide"><div><h2 id="case"></h2><p id="expl"></p><a id="deep">回到本章 ↗</a></div>
+<div><h3>把“态”从头一格移到末格</h3><p>令格里的【态】发起读出。末格写“态”，让绿灯显示的便是这个字。用「改写」把第一行末尾换成“刻”，再看第二行。屏幕上的字和发起读出的那条命令可以各改各的。</p></div>
+<div><h3>整字怎样连读</h3><p>00A2 起，00FE 止。四位机每次读四个十六进制数位。普通行依次给令、名、性、字。0101 读出，FFFF 写入。0000 是空模。0001 入梦，00FF 出梦，梦域从 0011 选字。女域 0A、男域 0B、逻辑域 0D 各从 01 选字，终止字取 FF。0004 后一字给域号及方向，0 入、1 出。FF02 示警，FF00 要求归零。FFFE 只接收外来信号。</p><p>选「字面」把“润”放到三个位置。6DA6 转存原字，0A05 调用【润】，FF0F 取后文的字本体。FE04 FF0F 管四字，长度只算正文。一个字形可用多个机字表示。A4 收线路，A5 收窄字，A6 换页，AF 收原字节。</p></div>
+</section>
+<details class="about"><summary>为什么有的行要另给两个回答</summary>
+<p>看见“酥”并不能断定有人酥了。写「酥 人 渐 松 1?」，第一问有据，第二问未定。改成 11 再试。数字另作观察记录，随源文本保存。二进制文件只存机字，重新载入后须另给观察。没有外给答案时，【辨】和【妙】可取同一位置最近两次读数试算，前者比是否符合指定的性与字，后者比保留全貌与只留性状两种记法。</p>
+<p>同一位置用名格指定。【刻】只写入，不暗中验收。【态】读出并同目标比较，答 0 也可能读得完全正确。【识】按这个名格结出上次截取后的一段读写结果，比较栏显示最后一项，完整经过见「读写记录与所指」。退回一步会从初态重算到所选行。指针只保留比较所据的位置，不补写未曾取得的内容。</p>
+<p>这里重演的是按影片构拟的读写过程。程序能改变这页的显示和记录，没有对当时的经验作物理测量。两个问号表示所指的留位，单个问号表示该问缺据。</p></details>
+</section>
+<section id="alphabet" hidden>
+<div class="intro"><h2>基本操作字系统</h2><p>97 项判据中，96 项可发令。【醒】只查来码。逐字看取义、两问、答表和可逆短式。这里检验操作的某一项条件。写入与读出本身，另循运行页的规则。</p></div>
+<div class="lookup"><div id="catalogue"></div><div id="trace"></div></div>
+</section>
+<section id="map" hidden>
+<div class="intro"><h2>凝实</h2><p>七图合观。沿一条弧读到底，再回图心，或从运行中的某一字进入它的两问。</p></div>
+<div class="map"><div class="paper"><img src="overview.svg" alt="凝实系统。感觉双弧、三域往还、逻辑进程、字模循环、读写与所指。"></div>
+<div id="routes"></div></div>
+<div class="intro"><h2>控制字</h2><p>划界、外指、复查、换表和收尾。<a class="link" href="control.svg" download="凝实-控制字.svg">保存矢量图 ↓</a></p></div><div class="paper"><img src="control.svg" alt="控制字全表。表内按四种控制任务分行。"></div>
+</section>
+</main>
+<footer class="wrap"><span>陈文戈　·　意识生成器：基于字素的意识生成理论</span><a href="../models/index.html">模型演示 ↗</a><a href="../index.html">回到全书 ↗</a></footer>
+<noscript>请启用 JavaScript 试写。文字与运算均在本机完成。</noscript>
+</body></html>

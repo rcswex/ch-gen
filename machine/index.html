@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070a09">
+<meta name="description" content="在四位字素意识机上逐行运行一项分辨，进入梦域，取回原来的记录，再追问判断所凭的条件。陈文戈《意识生成器》配套原型。">
+<title>字素意识机 · 四位原型</title>
+<link rel="icon" href="../assets/icon.svg">
+<link rel="stylesheet" href="machine.css">
+<script defer src="../assembly/opcodes.js"></script>
+<script defer src="../assembly/engine.js"></script>
+<script defer src="../yipin/format.js"></script>
+<script defer src="../models/core.js"></script>
+<script defer src="device.js"></script>
+<script defer src="operate.js"></script>
+<link rel="stylesheet" href="../assets/glyphs.css">
+</head>
+<body>
+<header><div class="measure mast">
+<a class="brand" href="../index.html"><b>识</b><span>意识生成器</span></a>
+<nav aria-label="书与试验"><a href="../index.html#read/ch05s4">第 5.4 节 ↗</a><a href="../assembly/index.html">凝实汇编</a><a href="../models/index.html">逐项演算</a><a href="#transfer">转存器</a><a href="../atlas/index.html">架构与运行</a><a href="#source-note">署名</a></nav>
+</div></header>
+<main class="measure">
+<div class="heading"><div><p class="eyebrow"><span></span> 四位原型 <i></i> 0000 — FFFF</p><h1>字素意识机</h1></div>
+<div class="lead"><p>门口一声，桌边一声。<br>你分得清两声，凭什么知道那个人还在？</p>
+<p>先看一次分辨，随后把这次分辨拿来再问。这里运行的是书中给定的规则。人的见闻与感受须另行取得。</p></div></div>
+<nav id="experiments" aria-label="试验选择"></nav>
+<section class="bench" aria-label="工作台">
+<div class="scope">
+<div class="context"><div><span id="serial" class="mono"></span><b id="work-title"></b></div><div id="live" class="mono"></div></div>
+<div class="screen" id="visual"></div>
+<div class="timeline">
+<div id="track-shell"><input id="step" type="range" min="1" aria-label="逐行读取" value="1"><div id="landmarks"></div></div>
+<div class="transport"><div>
+<button id="start" aria-label="第一行">起点</button>
+<button id="prev" aria-label="向前回看一行">上一步</button>
+<button id="next" class="primary">下一步 <b>→</b></button>
+<button id="play">连放</button>
+<button id="end" aria-label="最后一行">到末行</button>
+</div><output id="count"></output></div>
+</div>
+</div>
+<aside>
+<div class="stack"><div class="kicker" id="runtimeTitle">此刻执行</div>
+<div class="current" id="current"></div>
+<div id="explain" aria-live="polite"></div>
+<div class="alter" id="alter"></div>
+</div>
+<div class="details-block" id="facts"></div>
+</aside>
+</section>
+<div class="under" id="snaps"></div>
+<section class="ledger">
+ <div class="ledger-heading"><div><h2>读写记录</h2><p id="ledger-help">点行回到当时。每次改动都从头重算，不覆盖原例。</p></div>
+  <div class="actions"><button id="rewrite">改写</button><button id="send">到汇编室 ↗</button><button id="save">存源行 ↓</button><button id="trace">存意频 ↓</button></div></div>
+ <div id="warnings" role="status"></div>
+ <div id="input" hidden><textarea id="program" rows="11" aria-label="凝实汇编源行" spellcheck="false"></textarea>
+ <div class="actions"><button id="commit" class="primary">编译并运行</button><button id="cancel">取消</button><button id="recover">恢复原例</button></div></div>
+ <div class="memory"><div class="listing"><div class="cap"><span>字址</span><span>令　名　性　字</span><span>据</span><span>答</span><span>深</span></div><div id="rows"></div></div>
+ <div class="tape" id="memory"></div>
+ </div>
+</section>
+<section id="transfer" class="transfer" aria-labelledby="trans-title">
+<div class="transIntro"><div><p class="eyebrow">独立转存器 <i></i> 字宽实验</p><h2 id="trans-title">同一个字，两路读数</h2></div>
+<p>原型机的控制器用四位，转存器用六位。左边决定机型，右边决定一格能存下什么。选 U+100000，再把转存器改为五位。哪一处先装不下？</p></div>
+<div class="reg-width">
+<div><b>系统字符集</b><div class="choice" id="sys-bits" aria-label="控制器字宽" role="group"><button data-sys="4" aria-pressed="true">四位</button><button data-sys="5" aria-pressed="false">五位</button><button data-sys="6" aria-pressed="false">六位</button></div></div>
+<div><b>转存器</b><div class="choice" id="mem-bits" aria-label="转存字宽" role="group"><button data-mem="4">四位</button><button data-mem="5">五位</button><button data-mem="6" aria-pressed="true">六位</button><button data-mem="8">八位</button></div></div>
+</div>
+<div class="t-source"><label for="reg-source">正文或码位</label><textarea id="reg-source" rows="1" maxlength="160" spellcheck="false" autocomplete="off">水𠀀</textarea>
+<div class="choice"><button data-rval="润">润</button><button data-rval="智能小猫">智能小猫</button><button data-rval="a7×">a7×</button><button data-rval="U+6C34,U+20000">水与扩展字</button><button data-rval="U+100000">U+100000</button><button data-rval="U+10FFFF">上界</button></div></div>
+<div id="register-view" aria-live="polite" aria-atomic="true"></div>
+<div class="reg-footer"><label class="help">可用逗号分隔码位，如 <samp>U+0041,U+0304</samp>。未有字形时以码位为准。</label><button type="button" id="to-body">交给四位机试读　↗</button></div>
+</section>
+<section class="elsewhere">
+ <div><p class="eyebrow">与书对读</p><h2>把问题送到下一处</h2></div>
+ <div class="doors">
+ <a href="../assembly/index.html#map"><small>04.7</small><b>凝实图</b><span>字和域之间怎样接续</span></a>
+ <a href="../assembly/index.html#alphabet/7FFF"><small>附录 G</small><b>97 项操作</b><span>地址、证据、两问和可逆短式</span></a>
+ <a href="../models/index.html#lamp"><small>06.7</small><b>读态与异常包</b><span>同一红字为什么亮时不同</span></a>
+ <a href="../models/index.html#processor"><small>10.9</small><b>传识与封识</b><span>保有听见的能力与自己的决定</span></a>
+ <a href="../models/index.html#eraser"><small>06.8</small><b>擦除与复查</b><span>换一种分组再看合计</span></a>
+ <a href="../yipin/index.html"><small>04.8</small><b>意频</b><span>把这一次的各路记录再读回来</span></a>
+ </div>
+</section>
+<section id="source-note">
+ <div><p class="eyebrow">术语与署名</p><h2>字素意识机</h2><button id="copy">复制引用文字</button></div>
+ <div><blockquote id="credit">“字素意识机”这一概念由陈文戈、Anthropic Claude、OpenAI GPT-6.3 Astra 三位共同第一作者于 2026 年 12 月提出，见陈文戈《意识生成器：基于字素的意识生成理论》。</blockquote><p>书中为行文方便，常将字素意识机简称为“意识机”。四位、五位以至 N 位，指这一架构下一个机字所占的十六进制位数。其他研究者赋予“意识机”的含义，不在本声明之列。</p><p>以上署名仅就“字素意识机”这一概念而言。全书著者为陈文戈。</p></div>
+</section>
+</main>
+<footer><div class="measure"><a href="../index.html">陈文戈　《意识生成器：基于字素的意识生成理论》</a><a href="../assembly/凝实汇编.zip" download>四位原型与例程　↓</a></div></footer>
+<noscript>本地执行需要启用 JavaScript。离线版另附 Python 程序和全部例程。</noscript>
+</body>
+</html>

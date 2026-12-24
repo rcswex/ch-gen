@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070a09">
+<meta name="author" content="陈文戈">
+<meta name="description" content="回放一份意频试件，比较杯响与指颤的起点，保留感觉、想法与原始转储的不同存法。">
+<title>意频 · 意识生成器</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="yipin.css">
+<link rel="stylesheet" href="ports.css">
+<script defer src="../assembly/opcodes.js"></script>
+<script defer src="../assembly/engine.js"></script>
+<script defer src="format.js"></script>
+<script defer src="cup.js"></script>
+<script defer src="timeline.js"></script>
+<link rel="stylesheet" href="../assets/glyphs.css">
+</head>
+<body>
+<header><div class="wrap">
+<a class="home" href="../index.html"><b>识</b><span>意识生成器</span></a>
+<nav aria-label="意频工具"><a href="#port">分路</a><a href="#compare">校时</a><a href="#raw">转储</a><a href="../assembly/index.html#run/8">凝实汇编</a><a href="../index.html#read/ch04s8">读 4.8 ↗</a></nav>
+</div></header>
+<main class="wrap">
+<div class="mast"><div class="logo"><h1>意频</h1><p>一次体验的各路记录<span>全通道试录</span></p></div>
+<div class="files"><button id="newfile">打开本地文件</button><input type="file" id="load" accept=".yipin" hidden><button id="save">保存意频 ↓</button><button id="reset">重置</button></div></div>
+<div id="note" role="status"></div>
+<div class="ribbon"><h2 id="name">杯响</h2><p id="story">先听到杯响，还是先觉出手指颤了一下？</p><span id="what"></span></div>
+<section class="rail" aria-label="回放">
+ <div class="desk">
+ <div class="tools"><button id="play" class="primary">回放</button><button id="back" title="上一处">上一处</button><button id="next" title="下一处">下一处</button>
+ <select id="rate" aria-label="放映速度"><option value="1">原速</option><option value="0.25" selected>慢四倍</option><option value="0.125">慢八倍</option></select><button id="audio" aria-pressed="false">听声</button>
+ <output id="stamp">140 ms</output></div>
+ <div id="timeline"><div id="ticks"></div><div id="tracks"></div><div id="pin"></div></div>
+ <div class="scrub"><span>0</span><input type="range" id="cursor" min="0" max="1200" value="140" step="1" aria-label="回放位置"><span id="last"></span></div>
+ <div class="base"><span><i></i> 记录所占时间</span><span><i></i> 起点误差</span><span><i></i> 事后所指</span></div>
+ </div>
+ <aside><div class="window"><div class="winhead"><span id="gtitle">视觉</span><span id="eye"></span></div><div class="lamps" id="lamp"></div><div id="hear"></div></div>
+ <div id="focus" aria-live="polite"></div><div class="asidefoot"><button id="prev">上一项</button><span id="picked"></span><button id="ahead">下一项</button></div></aside>
+</section>
+<section id="port" class="ports" aria-labelledby="porttitle">
+ <div class="p-line"><div><p class="port-num">02　／　分路</p><h2 id="porttitle">手上这一颤，全身也觉出了吗？</h2></div>
+  <div class="p-nav"><a href="../assembly/index.html#run/27/3">跟读汇编 ↗</a><a href="../index.html#read/ch04s9">读 4.9 ↗</a></div>
+ </div>
+ <div class="port-grid"><div class="p-tree">
+ <p>意识通道</p><div id="p-root" role="group" aria-label="意识通道"></div>
+ <svg class="p-path" viewBox="0 0 700 52" preserveAspectRatio="none" aria-hidden="true"><path d="M525 0V7Q525 19 513 19H350V32M350 32H62Q50 32 50 44V52M350 32H638Q650 32 650 44V52M150 32V52M250 32V52M350 32V52M450 32V52M550 32V52"/></svg>
+ <div id="p-body" role="group" aria-label="身识通道"></div>
+ <p>身识通道　<span>点一个框，沿原路查看</span></p>
+ <p class="p-foot">头、手、脚指局部。全身、心、脑、魂各有专址。总名合看各路的原记录。</p>
+ </div>
+ <div class="p-note" aria-live="polite"><div class="p-line"><div id="p-nm"></div><a id="p-address">查地址 ↗</a></div><h3 id="p-meaning"></h3><p id="p-sentence"></p>
+ <div id="p-related"></div><div id="p-matches"></div></div></div>
+ <div class="p-machine">
+ <div class="p-line"><h3>写一次，换三处读</h3><div class="p-try">
+ <button type="button" id="p-a" aria-pressed="true">指尖一颤</button><button type="button" id="p-b" aria-pressed="false">再添全身一震</button><button type="button" id="p-c" aria-pressed="false">撤去手上这笔</button></div></div>
+ <div id="p-tape" aria-live="polite"></div>
+ <p class="hint" id="p-result"></p>
+ <details class="p-esc"><summary>两次转义怎样读完一个名格</summary><div id="p-roles"></div><p class="hint">上排在名格中选路。末行的【字】在令格里，后接一个字本体。截断一个机字，译码器拒收整条残行。</p></details>
+ </div>
+ <div class="p-machine p-agent">
+ <div class="p-line"><h3>我的手，我让它动了吗？</h3><a href="../assembly/index.html#run/28/4">对读两次发起 ↗</a></div>
+ <div class="p-act">
+ <div class="p-latch"><output id="p-sw">1</output><div><strong id="p-agent-label"></strong><p class="hint" id="p-agent-src"></p></div></div>
+ <div><div class="p-try"><button data-agency="1">我动一下食指</button><button data-agency="0">手机一振</button></div>
+ <p class="hint" id="p-action"></p></div>
+ </div>
+ <p>由谁发起，另用一位。两笔写入落在同一只手，读回的末两字都是「指颤」。</p></div>
+ <details id="p-edit"><summary>给意频添一份「序境」</summary>
+ <div class="p-columns"><div>
+ <p>一行写一笔。开头五栏给共用条件，行内改动只管这一行。材、式用「」括住，里面的空格保留。</p>
+ <label for="p-ids">对照的事件名，依书写次序</label><input id="p-ids" spellcheck="false" value="ring buzz thought after">
+ <label for="p-text">顺序与条件</label><textarea id="p-text" rows="6" spellcheck="false"></textarea>
+ <div class="p-try"><button id="p-add" class="primary">写到本页目录</button><button id="p-demo">填入杯响示例</button><button id="p-dl">导出文字</button></div>
+ <p id="p-report" role="status"></p></div>
+ <div><div class="p-line"><h3>逐行展开</h3><span id="p-number"></span></div>
+ <div id="p-preview"></div><p class="hint">「入、出」标信息朝向。主动伸手，动作向外，手上传回的触感向内。没有注明流向，便留空。写在目录中的字不发令。</p><p class="hint">幅指所及范围，域指经验方面，时指观察跨度，材、式列材料与表达方式。精确时标由意频另记。</p>
+ <p id="p-choices"></p></div></div></details>
+</section>
+<section id="compare" class="test">
+ <div><h2>先后可定吗</h2>
+ <p>把两路的起点各放回允许的区间。最早的触减去最迟的声，最迟的触减去最早的声，夹住了可能的时差。</p>
+ <div class="answers"><output id="verdict"></output><output id="limits"></output></div>
+ <div class="smalltable" id="intervals"></div>
+ <svg id="rangeplot" viewBox="0 0 570 110" role="img" aria-label="声与触的起点范围"></svg>
+ </div>
+ <div class="knobs">
+ <div class="toolhead"><h3>改变一次估计</h3><button id="undo">恢复本例初值</button></div>
+ <label>指颤的起点<output id="tt"></output><input type="range" id="touch" min="45" max="260" value="140"></label>
+ <label>指颤的计时误差<output id="et"></output><input type="range" id="toucherr" min="0" max="75" value="35"></label>
+ <label>杯响的计时误差<output id="es"></output><input type="range" id="sounderr" min="0" max="60" value="5"></label>
+ <p class="hint">把指颤的误差从 35 毫秒逐渐收小，看看两边恰好相接时，能否断定杯响在先。</p>
+ </div>
+</section>
+<section class="extra" id="entry">
+ <div><h2>再添一路</h2><p>把你在这一刻想到的事另记一笔。可把轨名改作“呼吸”“声源位置”或“疑问”。还可让这条记录回指原来的声响。</p>
+ <form id="write">
+ <div class="pair"><label>轨名<input id="route" type="text" required maxlength="20" value="念头"></label><label>记下时刻 <span>ms</span><input id="when" type="number" min="0" max="1200" step="1" required value="900"></label></div>
+ <label>此时所想<textarea id="memo" maxlength="150" rows="2" required placeholder="杯子裂了没有？"></textarea></label>
+ <div class="row"><button type="button" id="now">取游标时刻</button><label class="check"><input type="checkbox" id="retell"> 回指听觉</label><button class="primary">加入此段</button></div>
+ </form>
+ <p class="hint" id="added" role="status">只在本页暂存。点页首“保存意频”，把改动一起带走。</p>
+ </div>
+ <div id="raw"><h2>字阵里的线路</h2><p id="rawdesc"></p>
+ <div class="dump" id="dump"></div><div class="tracehead"><label>给定四线初值 <select id="wires"></select></label><button id="single">走一步</button><button id="finish">到末条</button></div>
+ <div id="trace"></div><p class="hint">转储的是指令字节。另备输入，才能演算线路对计算基的作用。回放体验时不会自动执行它。</p>
+ <a class="more" href="../assembly/index.html#run/8">比较字面与转储 ↗</a></div>
+</section>
+<details id="structure"><summary>查看文件结构与各路字节</summary>
+<p>文件头写 YIP1，随后四字节给出目录的字节数，高位在前。目录用 UTF-8，后接各路原始材料。点任一行可查看这一路。未录和外指都不占载荷，读法由各自的类别决定。</p>
+<div id="index" role="group" aria-label="按字节查看"></div><pre id="detail"></pre>
+</details>
+<footer><p>《意识生成器：基于字素的意识生成理论》配套演示　·　陈文戈</p><p>“杯响”是构拟试件，音频由程序合成。未连接采集设备，文件在本机解析。</p><a href="杯响.yipin" download>原始试件 ↓</a>　<a href="../assembly/凝实汇编.zip" download>下载复算程序 ↓</a>　<a href="../index.html#read/apG">读附录 G ↗</a></footer>
+</main>
+</body>
+</html>
