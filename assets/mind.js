@@ -1,6 +1,6 @@
 'use strict';
 ((L)=>{
- const {B,$,$$,main,h,pad,clamp,icon,ib,uniq,norm,han,url,hash,sibling,heading,options,download,pdf,add,on,onceReady,teardown,get,set,paint,setTitle,markBtn,modal,close,say,copy,file,linkHere,navTo,replace,inline,glyph}=L;
+ const {B,$,$$,main,h,pad,clamp,icon,ib,uniq,norm,han,url,hash,sibling,heading,options,getbook,pdf,add,on,onceReady,teardown,get,set,paint,setTitle,markBtn,modal,close,say,copy,file,linkHere,navTo,replace,inline,glyph}=L;
  const G=GlyphEngine,code=(n,p=2)=>String(n).padStart(p,'0');
  const C={sense:'感觉域',dream:'梦域',logic:'逻辑域',empty:'空位',mixed:'交叉',support:'条件',unknown:'待定',yin:'阴弧',yang:'阳弧',both:'双弧',any:'不限'};
  const among=(e,a,b)=>clamp(Math.round(e),a,b);
@@ -80,7 +80,7 @@ function machines(compact=false){
      <h1><b>意识生成器</b><span>基于字素的意识生成理论</span></h1>
      <p class="proposition"><strong>意识处理技术的一次开创性推演</strong>
       <span>用<i class="probe-frame">态</i>读，用<i class="imprint-frame">刻</i>写。</span><a class="duet-question" href="assembly/index.html#run/1">从两行程序读懂一次变化 ${icon('right',17)}</a></p>
-     <div class="actions"><a class="btn fill large" href="#four">四字实验 ${icon('right',20)}</a>${download('btn large')}</div>
+     <div class="actions"><a class="btn fill large" href="#four">四字实验 ${icon('right',20)}</a>${getbook('btn large')}</div>
      <div class="begin-book"><a class="hintlink" href="#book">${icon('book',17)} 在线阅读　·　全书 ${B.pages} 页</a></div>
     </div>
     <section class="matrix-panel" aria-label="三色字阵">

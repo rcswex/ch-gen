@@ -187,3 +187,22 @@
  .table-view .report-rounds tr>:not(:first-child){padding-inline:.04em}
  .report-rounds .katex{font-size:1em}
 }
+
+/* PDF first. The epub copy stays beneath it as one quiet line; only the word is a link. */
+.getbook{display:inline-flex;flex-direction:column;align-items:center;gap:4px}
+.epubline{display:block;font:400 13px/1.6 var(--sans);color:var(--muted);letter-spacing:.02em}
+.getbook .epubline{white-space:nowrap}
+.epubline a{display:inline-block;padding:4px 1px;color:var(--mid);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--faint)}
+.epubline a:hover{color:var(--accent);text-decoration-color:currentColor}
+.actions:has(>.getbook){align-items:flex-start}
+.actions+.epubline{font-size:14px;margin:10px 0 26px}
+.footgrid .getbook{justify-self:end;align-items:flex-end;gap:0}
+.footgrid .getbook .epubline{font-size:12px}
+.tocdetails .getbook{display:flex;width:100%;max-width:220px;align-items:stretch}
+.tocdetails .getbook .epubline{text-align:center}
+.chapterrail .getbook,.readjump .getbook{align-items:flex-start;gap:0}
+.chapterrail .getbook .epubline,.readjump .getbook .epubline{font-size:12px;padding:2px 0 2px 23px}
+@media(max-width:760px){
+ .epubline a{padding-block:9px}
+ .footgrid .getbook{justify-self:start;align-items:flex-start}.footgrid .getbook .epubline{padding-left:26px}
+}

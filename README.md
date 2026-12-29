@@ -1,6 +1,6 @@
 # 意识生成器：基于字素的意识生成理论
 
-陈文戈 著　·　[从首页开始](index.html)　·　[下载全书](pdf/book.pdf)　·　[查章、节和图表](index.html#book)
+陈文戈 著　·　[从首页开始](index.html)　·　下载全书 [PDF](pdf/book.pdf)、[epub](epub/book.epub)　·　[查章、节和图表](index.html#book)
 
 看一张线图，哪一面在前？不添一笔，眼前的方块也可能翻转。可以先在[立方体](index.html#nights/cube)前停一会儿，再读[《此刻之识》](index.html#read/ch00)。[布普雷的两夜](index.html#nights/bed)把亲历、事后复现和影片分开。
 
